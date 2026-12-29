@@ -12,7 +12,7 @@ curl --proto '=https' --tlsv1.2 -sSf [https://sh.rustup.rs](https://sh.rustup.rs
 
 ### Setup & Run
 ```zsh
-git clone [https://github.com/asuryaps/slaydesk.git](https://github.com/asuryaps/slaydesk.git)
+git clone https://github.com/asuryaps/slaydesk.git
 cd slaydesk
 cargo build --release
 
@@ -46,7 +46,7 @@ winget install Rustlang.Rustup
 ### Setup & Run (PowerShell)
 ```powershell
 cd ~
-git clone [https://github.com/asuryaps/slaydesk.git](https://github.com/asuryaps/slaydesk.git)
+git clone https://github.com/asuryaps/slaydesk.git
 cd slaydesk
 cargo build --release
 
