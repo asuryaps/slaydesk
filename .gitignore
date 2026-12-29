@@ -1,0 +1,4 @@
+target/
+slaydesk.app/
+Cargo.lock
+.DS_Store
