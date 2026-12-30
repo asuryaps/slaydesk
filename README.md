@@ -2,46 +2,29 @@
 
 Lightweight live desktop wallpaper utility built in **Rust** for **macOS** and **Windows**.
 
-## Windows (Pre-built `.exe`)
+## Windows (Easy Setup — Double-Click)
 
-No Rust, Cargo, or Build Tools required.
+No Rust, Cargo, Build Tools, or PowerShell commands required.
 
 1. Go to the [Releases](https://github.com/asuryaps/slaydesk/releases) page.
-2. Download the file for your PC (ignore the auto-generated `Source code` zip/tar.gz files):
-   - **64-bit Windows:** `slaydesk-windows-x64.exe`
-   - **32-bit Windows:** `slaydesk-windows-x86.exe`
-3. Open **File Explorer**, go to your **Downloads** folder (where the `.exe` is saved), click the **address bar**, type `powershell`, and press **Enter**.
-4. Run:
-
-```powershell
-# Unblock the downloaded file (prevents Windows SmartScreen block)
-Unblock-File .\slaydesk-windows-x64.exe
-
-# Set wallpaper
-.\slaydesk-windows-x64.exe set "C:\path\to\wallpaper.mp4"
-
-# Get current wallpaper path
-.\slaydesk-windows-x64.exe get
-
-# Open
-Start-Process .\slaydesk-windows-x64.exe -ArgumentList "wallpaper"
-
-# Quit
-Stop-Process -Name slaydesk-windows-x64 -Force
-
-# Restart
-Stop-Process -Name slaydesk-windows-x64 -Force -ErrorAction SilentlyContinue; Start-Process .\slaydesk-windows-x64.exe -ArgumentList "wallpaper"
-```
-
-*(If you downloaded the 32-bit version, replace `slaydesk-windows-x64` with `slaydesk-windows-x86`.)*
+2. Download **both** files into the **same folder** (e.g., `Downloads`):
+   - Your PC version: `slaydesk-windows-x64.exe` (64-bit) or `slaydesk-windows-x86.exe` (32-bit)
+   - The launcher: `slaydesk.bat`
+   *(Ignore the auto-generated `Source code` zip/tar.gz files.)*
+3. **Double-click `slaydesk.bat`**.
+   - A numbered menu (`1-5`) will open:
+     - `[1]` Set wallpaper (drag & drop your `.mp4` file and press Enter)
+     - `[2]` Start / Open wallpaper
+     - `[3]` Restart wallpaper
+     - `[4]` Quit wallpaper
+     - `[5]` Show current wallpaper path
 
 ### Windows Troubleshooting
 
-- **App closes immediately when double-clicked:** `slaydesk` is a CLI tool and needs arguments. Always run it from **PowerShell** inside the folder where the `.exe` is saved.
-- **"`slaydesk-windows-x64.exe` is not recognized":** Make sure PowerShell is open in the **Downloads** folder (not `C:\Windows\System32>`). Use `cd ~\Downloads` or type `powershell` in the folder address bar.
-- **Windows SmartScreen / Defender warning:** Run `Unblock-File .\slaydesk-windows-x64.exe` in PowerShell, or click **More info** -> **Run anyway**.
-- **`VCRUNTIME140.dll` missing error:** Install the Microsoft Visual C++ Redistributable (`winget install Microsoft.VCRedist.2015+.x64` for 64-bit, or `.x86` for 32-bit) and restart your PC.
-- **PowerShell opens in `System32`:** Close PowerShell and open it normally (do **not** use "Run as Administrator"), or type `cd ~\Downloads` first.
+- **"Windows protected your PC" (SmartScreen popup):** Click **More info** -> **Run anyway**.
+- **"`slaydesk` executable not found in this folder":** Make sure `slaydesk.bat` and the `.exe` file are kept together in the **exact same folder**.
+- **`VCRUNTIME140.dll` missing error:** Install Microsoft Visual C++ Redistributable (`winget install Microsoft.VCRedist.2015+.x64` for 64-bit, or `.x86` for 32-bit) and restart your PC.
+- **If you want to run manually in PowerShell:** Open PowerShell in that folder (type `powershell` in the folder address bar) and run `.\slaydesk-windows-x64.exe set "C:\path\to\wallpaper.mp4"` followed by `.\slaydesk-windows-x64.exe wallpaper`.
 
 ---
 
